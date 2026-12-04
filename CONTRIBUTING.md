@@ -26,11 +26,9 @@ The source lives in `src/`. `CombatTool.rbxmx` is built from it, so never edit t
 
 ## Releasing (maintainers)
 
-Bump the version at the top of `src/Config.luau` and in `CHANGELOG.md`, rebuild, commit, then push a tag:
+Bump the version at the top of `src/Config.luau` and in `CHANGELOG.md`, rebuild and commit. Then either:
 
-```
-git tag v1.1.0
-git push origin v1.1.0
-```
+- go to **Actions → Release → Run workflow**, type the version (e.g. `v1.1.0`) and click **Run workflow**, or
+- push a tag: `git tag v1.1.0 && git push origin v1.1.0`
 
-The Release workflow builds `CombatTool.rbxmx` and attaches it to a new GitHub Release.
+The Release workflow builds `CombatTool.rbxmx`, creates the tag and attaches the file to a new GitHub Release.

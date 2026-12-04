@@ -1,8 +1,15 @@
 name: Release
 
-# Push a tag like v1.1.0 and this builds CombatTool.rbxmx and attaches it to a
-# GitHub Release, so people can download it in one click.
+# Builds CombatTool.rbxmx and attaches it to a GitHub Release, so people can
+# download it in one click. Start it either way:
+#   - Actions tab -> Release -> Run workflow, and type the version (e.g. v1.1.0)
+#   - or push a tag like v1.1.0
 on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, e.g. v1.1.0"
+        required: true
   push:
     tags:
       - "v*"
@@ -20,7 +27,9 @@ jobs:
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version || github.ref_name }}
         run: |
-          gh release create "$GITHUB_REF_NAME" CombatTool.rbxmx \
-            --title "CombatTool $GITHUB_REF_NAME" \
+          gh release create "$VERSION" CombatTool.rbxmx \
+            --target "$GITHUB_SHA" \
+            --title "CombatTool $VERSION" \
             --generate-notes
