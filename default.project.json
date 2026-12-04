@@ -1,0 +1,23 @@
+{
+  "name": "CombatTool",
+  "tree": {
+    "$className": "Tool",
+    "$properties": {
+      "RequiresHandle": false,
+      "CanBeDropped": false,
+      "ToolTip": "Click to attack, hold F to block"
+    },
+    "Config": {
+      "$path": "src/Config.luau"
+    },
+    "Client": {
+      "$path": "src/Client.client.luau"
+    },
+    "Server": {
+      "$path": "src/Server.server.luau"
+    },
+    "Remote": {
+      "$className": "RemoteEvent"
+    }
+  }
+}
