@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest something the CombatTool should do
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What is it for?
+      description: What are you building? Knowing the game helps decide whether it belongs in the tool, a setting, or an example.

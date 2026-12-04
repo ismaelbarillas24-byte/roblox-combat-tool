@@ -181,9 +181,42 @@ end
 
 -- Hits ---------------------------------------------------------------------
 
+-- Config.ShowHitbox draws each hitbox for a moment, to help you tune its size.
+local function showHitbox(center)
+	if not Config.ShowHitbox then
+		return
+	end
+	local part = Instance.new("Part")
+	part.Name = "CombatHitbox"
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanQuery = false
+	part.CanTouch = false
+	part.CastShadow = false
+	part.Material = Enum.Material.ForceField
+	part.Color = Color3.fromRGB(255, 60, 60)
+	part.Transparency = 0.4
+	part.Size = Config.HitboxSize
+	part.CFrame = center
+	part.Parent = workspace
+	Debris:AddItem(part, 0.2)
+end
+
+-- Runs one of your Config hooks; an error in it is reported instead of
+-- breaking combat for everyone.
+local function runHook(name, ...)
+	local ok, result = pcall(Config[name], ...)
+	if not ok then
+		warn("[CombatTool] Config." .. name .. " errored: " .. tostring(result))
+		return nil
+	end
+	return result
+end
+
 local function findTargets(character, root)
 	overlapParams.FilterDescendantsInstances = { character }
 	local center = root.CFrame * CFrame.new(0, 0, -Config.HitboxOffset)
+	showHitbox(center)
 	local parts = workspace:GetPartBoundsInBox(center, Config.HitboxSize, overlapParams)
 	local seen, targets = {}, {}
 	for _, part in ipairs(parts) do
@@ -218,7 +251,7 @@ local function canHit(attacker, target)
 	if target.model:FindFirstChildOfClass("ForceField") then
 		return false
 	end
-	return Config.CanHit(attacker, target.humanoid) ~= false
+	return runHook("CanHit", attacker, target.humanoid) ~= false
 end
 
 local function isBlockingAgainst(target, attackerRoot)
@@ -264,7 +297,7 @@ local function hitTarget(attacker, attackerRoot, target, comboIndex, finisher)
 		playSound(Config.HitSound, target.root)
 	end
 
-	Config.OnHit(attacker, target.humanoid, {
+	runHook("OnHit", attacker, target.humanoid, {
 		damage = damage,
 		combo = comboIndex,
 		finisher = finisher,

@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  model-up-to-date:
+    name: CombatTool.rbxmx matches src/
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild the model
+        run: python3 build_model.py
+      - name: Check nothing changed
+        run: |
+          if ! git diff --exit-code -- CombatTool.rbxmx; then
+            echo "::error::CombatTool.rbxmx is out of date. Run 'python3 build_model.py' and commit the result."
+            exit 1
+          fi

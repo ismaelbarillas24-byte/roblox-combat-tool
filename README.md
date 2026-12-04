@@ -1,5 +1,9 @@
 # Roblox Combat Tool
 
+[![Latest release](https://img.shields.io/github/v/release/ismaelbarillas24-byte/roblox-combat-tool?label=download)](https://github.com/ismaelbarillas24-byte/roblox-combat-tool/releases/latest)
+[![CI](https://github.com/ismaelbarillas24-byte/roblox-combat-tool/actions/workflows/ci.yml/badge.svg)](https://github.com/ismaelbarillas24-byte/roblox-combat-tool/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 A free, drop-in combat Tool for Roblox: battlegrounds-style punches with combos, blocking, guard breaks, hit stun and knockback. Every hit is decided on the server, so exploiters can't fake damage or spam attacks.
 
 Drag it into your game and press Play. No setup, no animations needed.
@@ -18,7 +22,7 @@ Drag it into your game and press Play. No setup, no animations needed.
 
 ## Install (1 minute)
 
-1. Download **[CombatTool.rbxmx](CombatTool.rbxmx)** (open it, then click the download button).
+1. Download **[CombatTool.rbxmx](https://github.com/ismaelbarillas24-byte/roblox-combat-tool/releases/latest/download/CombatTool.rbxmx)** from the latest release. (You can also open [the file in this repo](CombatTool.rbxmx) and click the download button.)
 2. In Roblox Studio, right-click **StarterPack** → **Insert from File…** and pick the file. Dragging the file into Studio and moving it into StarterPack works too.
 3. Press **Play**.
 
@@ -48,6 +52,7 @@ Open **CombatTool → Config** in Studio. The main ones:
 | `BlockDamageMultiplier` | 0.2 | Share of damage that gets through a block |
 | `FriendlyFire` | false | Whether teammates can hit each other |
 | `HitNPCs` | true | Whether dummies and enemies can be hit |
+| `ShowHitbox` | false | Flash each hitbox in red while you tune its size |
 
 ### Animations and sounds
 
@@ -82,7 +87,16 @@ function Config.OnHit(attackerPlayer, targetHumanoid, info)
 end
 ```
 
-`info` has `damage`, `combo`, `finisher`, `blocked` and `guardBreak`.
+`info` has `damage`, `combo`, `finisher`, `blocked` and `guardBreak`. If a hook errors, you get a warning in the Output window and combat keeps working.
+
+## Examples
+
+Ready-made recipes in [`examples/`](examples):
+
+- **[Safe zones](examples/SafeZones.luau):** no fighting inside parts tagged `SafeZone`
+- **[Damage numbers](examples/DamageNumbers.luau):** floating numbers over whoever gets hit
+- **[KO leaderboard](examples/KOLeaderboard.server.luau):** a KOs column in the player list
+- **[Stun indicator](examples/StunIndicator.client.luau):** "STUNNED" / "BLOCKING" on screen, a starting point for your own UI
 
 ## Attributes other scripts can read
 
@@ -94,6 +108,16 @@ The tool sets these on the **Humanoid**, so your UI, abilities and other weapons
 | `CombatBlocking` | boolean | Currently blocking |
 
 While someone is stunned or blocking, the tool lowers their `WalkSpeed` and puts it back afterwards. If you also change `WalkSpeed` in a sprint script, do it when neither attribute is true.
+
+## Troubleshooting
+
+**My animations don't play.** Roblox only plays animations owned by the game's owner (you or your group). Re-upload them under the same account or group that owns the game, then paste the new IDs. The Output window shows a `[CombatTool] Couldn't load animation` warning when one fails.
+
+**Hits don't land.** Turn on `Config.ShowHitbox` and watch where the red box appears. Make it bigger with `HitboxSize`, or move it with `HitboxOffset`. Also check that `HitNPCs` is on for dummies, that the target has no ForceField (you get one for a few seconds after spawning), and that `FriendlyFire` isn't blocking hits on your own team.
+
+**My sprint script stops working.** The tool slows people down while they're stunned or blocking, then puts their old speed back. Only change `WalkSpeed` while `CombatStunned` and `CombatBlocking` are both false (see above).
+
+**I want different weapons, like a sword.** Copy the tool, give it a Handle part (and set `RequiresHandle` to true), then change its `Config`: damage, hitbox and animations. Each copy has its own settings.
 
 ## How it's built
 
@@ -111,8 +135,12 @@ The client only *asks*. The server checks that you're holding the tool, alive, n
 
 The Luau source lives in `src/`. Either:
 
-- **Rojo:** `rojo build -o CombatTool.rbxm` (uses `default.project.json`), or
+- **Rojo:** `rojo build -o CombatTool.rbxm` (uses `default.project.json`), or `rojo serve dev.project.json` to live-sync the tool into StarterPack while you work, or
 - **No tools:** `python3 build_model.py` rebuilds `CombatTool.rbxmx`.
+
+## Contributing
+
+Bug reports, fixes and new examples are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), and [CHANGELOG.md](CHANGELOG.md) for what's new.
 
 ## License
 

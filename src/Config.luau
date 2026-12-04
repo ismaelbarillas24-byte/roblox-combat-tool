@@ -1,5 +1,5 @@
 --[[
-	CombatTool settings
+	CombatTool v1.1.0 settings
 	Change these numbers to tune how the fighting feels. Both the server and
 	the client read this file, so you only ever edit it here.
 ]]
@@ -19,6 +19,7 @@ Config.HitDelay = 0.12 -- wind-up before the hit lands (getting hit cancels it)
 -- Hitbox: a box in front of the player, in studs
 Config.HitboxSize = Vector3.new(5, 6, 6) -- width, height, depth
 Config.HitboxOffset = 3.5 -- how far in front of the player the box sits
+Config.ShowHitbox = false -- true = flash each hitbox in red while you tune it
 
 -- What a hit does ----------------------------------------------------------
 

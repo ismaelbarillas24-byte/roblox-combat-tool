@@ -1,0 +1,50 @@
+name: Bug report
+description: Something in the CombatTool doesn't work as expected
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+      placeholder: |
+        1. Put the tool in StarterPack
+        2. Spawn an R15 dummy
+        3. Punch it 4 times while it blocks
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown at the top of CombatTool → Config, e.g. v1.1.0
+  - type: dropdown
+    id: rig
+    attributes:
+      label: Rig type
+      options:
+        - R15
+        - R6
+        - Both
+        - Custom rig
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Studio solo play
+        - Studio local server test
+        - Live game
+  - type: textarea
+    id: output
+    attributes:
+      label: Output window errors
+      description: Paste any red or orange lines from the Output window that mention CombatTool.
+      render: text

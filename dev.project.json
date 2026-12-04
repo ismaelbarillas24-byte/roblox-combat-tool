@@ -1,0 +1,11 @@
+{
+  "name": "CombatToolDev",
+  "tree": {
+    "$className": "DataModel",
+    "StarterPack": {
+      "CombatTool": {
+        "$path": "default.project.json"
+      }
+    }
+  }
+}
